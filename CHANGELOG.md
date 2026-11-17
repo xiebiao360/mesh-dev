@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-18
+
+### Added
+
+- 回合纪律（SKILL.md §5 + contracts.md spawn 初始指令模板）：pi 会话结束回合后无自醒机制——阶段内自主执行；每阶段边界必须结束回合并发 [PROGRESS]（保 steer 可达）；阶段闸门保留，由协调者秒回 GO 兜底；同事停转等待的消息必须显式写「等待裁定/等待 GO」，否则视为简报、协调者不回执。
+- 失控干预阶梯（spawn.md 新 §5）：楔死签名探测（会话文件 mtime 冻结 + 0-CPU 子进程两者同时成立）→ SIGINT 中止回合（steer 优先重锚）→ 杀挂死子进程 → kill pi 后 rejoin/换会话；升级仅凭证据、不凭不耐烦，发信号前核实进程归属。
+- 协调者分诊（contracts.md）：收到 running 同事消息先分诊——含「等待裁定/等待 GO/选项」同回合必回，纯简报只记账不回执。
+- 轻量巡检（SKILL.md §5）：协调者每个活动回合至多一次 ls 扫描 running 票会话 mtime；仅对楔死签名（冻结>15min 且 0-CPU 子进程）行动；禁止演变为轮询/守护进程。
+- timeout 强制（contracts.md spawn 初始指令模板铁律）：可能堵死事件循环的调用（UI 自动化/ws/native 客户端）必须 shell 级 timeout 包裹，尺寸按操作预算；不覆盖编译类长操作。
+- 凭证落盘原子性（spawn.md 凭证传递规范）：改密/发凭证与写 600 文件必须同一步原子完成，否则不准改。
+
+### TODO
+
+- SIGINT 演练：下次有可牺牲会话时实测 `kill -INT <pi_pid>` 对 pi 回合中止/steer 冲刷的实际行为，并更新 spawn.md 失控干预阶梯 §5 第 2 步的「未实测」标注。
+
 ## [0.1.0] - 2026-11-18
 
 ### Added
@@ -20,5 +35,6 @@
 - `scripts/mesh-log.sh`：状态表行级更新器（add/set/stamp/list/spawn-add）。
 - 仓库基建：README（定位/架构/安装/使用/参与开发）、CHANGELOG、MIT LICENSE、.gitignore、install.sh。
 
-[Unreleased]: https://github.com/xiebiao360/mesh-dev/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/xiebiao360/mesh-dev/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/xiebiao360/mesh-dev/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/xiebiao360/mesh-dev/releases/tag/v0.1.0

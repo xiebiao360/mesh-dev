@@ -80,3 +80,7 @@ cd mesh-dev
 
 - 本仓为 mesh-dev 技能的**权威源**（authoritative source）。
 - `~/.agents/skills/mesh-dev/` 是当前运行中的安装位置；**同步切换到本仓管理待原使用中的专项收口后执行**（运行中会话依赖旧路径，避免中途换脚手架）。
+
+### 已知 TODO
+
+- **SIGINT 演练**：`references/spawn.md` 失控干预阶梯第 2 步（`kill -INT <pi_pid>` 中止回合/steer 冲刷）的行为预期**未实测**——下次有可牺牲会话时实测并更新该节标注（详见 CHANGELOG 0.2.0 TODO）。
