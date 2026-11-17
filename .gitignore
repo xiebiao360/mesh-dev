@@ -1,0 +1,12 @@
+# 运行痕迹与会话证据不入库（属各机器本地状态）
+.pi/
+.mesh-worktrees/
+*.log
+tmp/
+
+# 编辑器/系统
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
