@@ -108,6 +108,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 ```text
 [BIND <专项>/<票号> scope=<rN> attempt=<本次ID>]
 协调者身份：<状态表登记的cwd/Pi session ID>
+协调者 mesh 地址：<完整地址串；执行者回执 to 逐字复制此串或本条信封 from，禁拼装>
 执行者身份：<worktree/session ID>
 状态表：<绝对路径>；授权：<确认单指针>
 核对与你的bootstrap/状态表一致后，向本条真实from原样回复HELLO并关联re；尚不实施业务。
@@ -115,7 +116,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 
 ```text
 [HELLO <专项>/<票号> scope=<rN> attempt=<本次ID>]
-绑定协调者地址：<BIND消息真实from>
+绑定协调者地址：<逐字复制 BIND 信封 from，须与 BIND 正文所附地址一致；不一致→BLOCKED 上报，不拼装、不凭记忆书写>
 协调者/执行者session ID：<已核对身份>
 实际工作树/分支/基线：<...>
 实际模型：<provider/model/thinking>
@@ -132,6 +133,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 ```text
 [BIND+ <专项>/<票号> scope=<rN> attempt=<ID>]
 协调者身份：<cwd/Pi session ID>
+协调者 mesh 地址（回执 to 逐字复制此串或本条信封 from）：<完整地址串>
 执行者身份：<目录/session ID>
 状态表/授权指针：<路径>
 基线：<完整SHA/分支>；任务：<票标题+路径>
@@ -145,7 +147,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 
 ```text
 [READY+ <专项>/<票号> scope=<rN>]
-绑定：<BIND+ 消息真实 from 作为协调者地址，re=BIND+ id>
+绑定：<to=逐字复制 BIND+ 信封 from（与其正文所附地址一致，不一致→BLOCKED），re=BIND+ id>
 接单/模式与授权/身份/基线/模型/资料/工作树/归属/资源/测试/阻塞：<READY 模板全部字段逐项>
 ```
 
@@ -307,7 +309,7 @@ WIP与断点：<归属、已完成/未完成、最后验证报告>
 本次attempt：<唯一ID>；诊断目录：<绝对路径>；主协调身份：<cwd/Pi session ID，mesh地址可暂缺>。
 批准模型：<provider/model/thinking>；本票资源：<分配表指针>。
 先读取 <本skill绝对路径>/references/contracts.md 的ready与绑定约定和agent-network技能，核对运行时cwd/session/基线/模型后，仅在本attempt写ready.json；mesh工具不可用或身份/模型不符写blocked，不自行改配置或换模型。你是执行者，不再 spawn 同事。
-然后读取 <本skill绝对路径>/SKILL.md、项目指引、票据与规格附件，等主协调发BIND。核对BIND的attempt、范围和双方session身份后，从该消息真实from取得主协调地址，原样回复HELLO（带re）；不主动挑选其他peer或拼地址。
+然后读取 <本skill绝对路径>/SKILL.md、项目指引、票据与规格附件，等主协调发BIND。核对BIND的attempt、范围和双方session身份后，从该消息真实from逐字复制主协调地址（须与 BIND 正文所附地址一致，不一致→blocked），原样回复HELLO（带re）；不主动挑选其他peer或拼地址、不凭记忆书写。
 绑定后等待PRECHECK并回复READY/BLOCKED，未收到匹配的START前不改业务代码；ready诊断文件是唯一允许的提前写入。若你自身更高优先级模式禁止任何写入，也不得写ready，直接在会话报告限制，等待协调者诊断。
 本次授权：<用户允许动作及可核对指针，不包含自动生产/发布许可>。
 只在你登记的工作位置（<worktree 路径，或同目录形态的仓库根/分支>，基线 <完整SHA>）工作，不复制主协调未提交 diff；同目录形态下分支切换只按主协调指令执行。

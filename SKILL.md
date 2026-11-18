@@ -12,7 +12,7 @@ description: 当用户要求并行开发、拆票派工，或已获准实施的�
 无需用户输入 `/skill:mesh-dev`，满足描述中的条件时主动读取本技能并判断：
 
 - **worktree 并行自动建议、确认后派工**：用户已允许本次本地实施；有规格/票据或可直接落成票据的明确范围与验收；至少两张票当前独立就绪，且并行收益足以覆盖成本。自动准备分工，并按 [派工确认单](references/contracts.md#派工确认单)把每票模型/provider/推理档位、会话数、并发和资源安排一并提交用户确认；确认前只读检查（worktree 形态查已有目录），不创建或切换分支、不启动 pi。确认后按单实施，不逐窗重复询问；已有本次明确确认则引用，不重复问；换模型、提高并发或扩大范围须重新确认。
-- **同目录串行免确认单**：用户已允许本地实施且 agent 判断需要另起新会话（上下文卫生、一票一会话）即满足条件——直接按 §3 同目录配方 spawn 并登记状态表，随后按 §3.4 握手（同目录可用四步简化链，PRECHECK 要点并入 BIND+）；模型默认随主协调（provider/model/thinking），用户未另行指定不询问。派工确认单仅 worktree 并行形态需要（换模型/提高并发/扩大范围须重新确认，两形态同规）。
+- **同目录串行免确认单**：用户已允许本地实施且 agent 判断需要另起新会话（上下文卫生、一票一会话）即满足条件——直接按 §3 同目录配方 spawn 并登记状态表，随后按 §3.4 握手（同目录可用四步简化链，PRECHECK 要点并入 BIND+）；模型默认随主协调（provider/model/thinking），用户未另行指定不询问。派工确认单仅 worktree 并行形态需要（换模型/提高并发/扩大范围须重新确认，两形态同规）。BIND/BIND+ 正文必须原样附协调者完整 mesh 地址（取得方式见启动规程 §3）；执行者回执 to 逐字复制信封 from，协调者核验须比对回显地址=原信封 from，不一致立即纠正。
 - **保持单会话**：简单修改、紧密依赖的串行任务、范围尚不清楚或并行收益不足；不为凑并发拆票。例外：串行链但单票体量大/上下文卫生需要时，用同目录形态逐票另起会话（免确认单，见上）。
 - **只规划不启动**：纯问答、方案讨论、Fog/只读模式或实施授权缺失。自动加载技能不等于自动获得执行权限。
 - **禁止递归派工**：被 spawn 的同事只执行自己的票，不因自动匹配本技能再创建同事；新增拆分需求回报主协调。
@@ -61,7 +61,7 @@ description: 当用户要求并行开发、拆票派工，或已获准实施的�
 1. worktree 形态：优先使用已按 [生命周期规则](references/worktree-lifecycle.md)核查并获本次确认的空闲专属目录，否则新建 worktree；**新建默认放仓库同级隐藏容器 `.mesh-worktrees/<票号>-<slug>/`**（不进仓库内，点前缀使 rg/fd/`*` glob 默认跳过，绝缘扫描噪音；同级并存多个 git 仓库时容器名追加仓库名后缀消歧），建成即在根下写 `.mesh-worktree.json` 标记：`{feature, ticket, mesh_md(绝对路径), session, baseline, created}`；新任务从固定完整已提交 SHA 创建新功能分支、新 pi 会话。同目录形态：不建 worktree，同事在当前目录从登记基线（工作分支或自建分支）开工，分支切换纪律按 §2。同票恢复才沿用原分支和会话；创建/切换失败即停，不覆盖、不强制清理。
 2. 开窗前登记票号、形态（worktree/同目录）、目录/分支/基线、固定 session ID 与 session-dir、确认的模型、每次独立 attempt ID/诊断目录。主协调用 cwd + 当前 Pi session ID 登记身份，mesh 地址可暂缺：`list_peers` 不返回自身，禁止猜地址。
 3. 写入专属 mesh 配置与 bootstrap；worktree 形态用 [终端内启动器](scripts/terminal-session.sh)（它强制 linked worktree，根目录会拒跑），同目录形态用 [启动规程](references/spawn.md)的同目录启动配方（REMOTE_PI_DIRECT_CONFIG 注入独立 agent 名，不改根目录 .pi/remote-pi 配置）。两形态均保持 pi 交互式终端，不用 print/RPC/daemon 代替新终端。
-4. 做一次有截止时间的本地启动检查（默认 60 秒），核对当前 attempt 的本地 ready 文件；发现本票 peer 后按 §3.3 候选筛选口径发送 BIND，执行者从真实消息 `from` 回复。worktree 形态走完整六步（BIND→HELLO→PRECHECK→READY→START），同目录串行形态可用 [contracts.md](references/contracts.md) 的四步简化链（BIND+→READY+→START）。完整协议见启动规程；不需要预先获得主协调自身 mesh 地址。
+4. 做一次有截止时间的本地启动检查（默认 60 秒），核对当前 attempt 的本地 ready 文件；发现本票 peer 后按 §3.3 候选筛选口径发送 BIND，执行者从真实消息 `from` 回复。worktree 形态走完整六步（BIND→HELLO→PRECHECK→READY→START），同目录串行形态可用 [contracts.md](references/contracts.md) 的四步简化链（BIND+→READY+→START→STARTED）。完整协议见启动规程；BIND/BIND+ 正文必须附协调者完整 mesh 地址（见启动规程 §3 取得方式）。
 5. 无 ready、peer 缺失、身份不符或失败退出立即记 blocked 并报告。超时不等于进程停止，不自动重开/改派；单次诊断不演变成轮询消息、心跳或后台看门狗。
 
 正常交付不自动删除 worktree，保留旧分支、会话记录与证据；安全复用须先确认旧会话及子进程退出。清理按 §7 和生命周期规则，禁止宽泛 pkill、强制删除脏 worktree。启动资源和日志不得含凭证，不能让新同事复制主树 WIP。

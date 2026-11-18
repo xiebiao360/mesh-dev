@@ -53,3 +53,4 @@ python3 "$skill_dir/scripts/test-terminal-session.py"
 - 原始证据 `/tmp/mesh-e2e-FCNerw/control/`；长期摘要见 [真实验收记录](verification-2026-11-12.md)，含提交 SHA、消息关联、实际会话数/费用及留存状态。
 - 未注入真实 ready 超时、provider 宕机、首次信任阻塞、headless/主机崩溃；旧票恢复验证到交接元数据和旧绑定拒绝，未实际在交接目录拉起旧会话。上述缺口不能写成全矩阵通过。
 - 未操作已有业务 worktree；所有 fixture 工作树、旧分支和证据保留，不自动清理。
+- 2026-11-18：地址完整性修订（BIND/BIND+ 携带协调者完整地址 + 回执逐字复制双源一致 + 协调者比对回显=信封 from）。确定性检查 A 全过；正向链路以当日真实专项（pve-test-deployment 票02）实战验证一次成功；负向路径（拼错地址被协调者比对捕获）仅静态走查，未注入演练。
