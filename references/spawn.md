@@ -92,7 +92,7 @@ attempt 证据至少保留：`launch-at`（启动时间）、`terminal.log`、�
 
 1. 执行者收到 bootstrap 后先只读核对身份、cwd、会话 ID、基线、实际模型与批准值；读取 agent-network 并确认 mesh 工具可用。只允许提前写本 attempt 的 `ready.json`（不属于业务写操作），内容见 contracts.md。发现模式/信任/工具或模型问题写 blocked；之后等待 BIND，不主动挑选其他同事发消息。
 2. 主协调执行一次**有期限的本地就绪检查**：最多 60 秒，只检查本 attempt 的 `ready.json`、`exit-code`、`error`。这是启动健康检查，不查询 mesh/LLM 回复，不做无限 sleep/定时心跳。ready 必须匹配 attempt、session、cwd、基线、实际模型；异常退出优先处理，存在 ready 也不表示仍在线。
-3. ready 合格后只调用一次 `list_peers`。**BIND 发送前必须持有本 attempt 的 list_peers 完整地址行**：同目录=主仓路径@名，worktree=worktree 路径@名——两形态地址形态不同，禁止沿用上一次会话的地址模式或按 cwd/name 自行构造。**候选筛选口径**：worktree 形态按登记目录匹配；同目录形态所有会话共享 cwd，目录不能区分目标，按**登记 agent 名**（地址 `@` 后的名称部分全等，识别用途；broker 碰撞后缀 `#N` 不作甄别依据，但一旦选定，路由必须原样回显完整地址）筛选唯一候选。出现未登记的同 cwd peer 时：若按 agent 名仍唯一命中则照常，命中不唯一或无命中则退回六步链或记 blocked。候选确定后原样发送 BIND：worktree 形态走完整链（BIND→HELLO→PRECHECK），同目录串行形态可用 contracts.md 的四步简化链（BIND+→READY+）。BIND/BIND+ 正文须原样附协调者完整 mesh 地址：组成=broker 注册键 `<cwd>@<agent_name>`（agent_name 取自本 cwd `.pi/remote-pi/config.json` 或注入的 REMOTE_PI_DIRECT_CONFIG，无配置时为 cwd 叶名；同 cwd 多会话时 broker 会加 `#N` 后缀，以 `~/.pi/remote/sessions/local/audit.jsonl` 最近一条自身发送记录的 from 为准）。执行者回执与协调者核验都以该串/信封 from 为唯一权威：逐字复制、禁拼装，回显不一致立即纠正。候选信息仅用于发现，不作为授权证明。
+3. ready 合格后只调用一次 `list_peers`。**BIND 发送前必须持有本 attempt 的 list_peers 完整地址行**：同目录=主仓路径@名，worktree=worktree 路径@名——两形态地址形态不同，禁止沿用上一次会话的地址模式或按 cwd/name 自行构造。**候选筛选口径**：worktree 形态按登记目录匹配；同目录形态所有会话共享 cwd，目录不能区分目标，按**登记 agent 名**（地址 `@` 后的名称部分全等，识别用途；broker 碰撞后缀 `#N` 不作甄别依据，但一旦选定，路由必须原样回显完整地址）筛选唯一候选。出现未登记的同 cwd peer 时：若按 agent 名仍唯一命中则照常，命中不唯一或无命中则退回六步链或记 blocked。候选确定后原样发送 BIND：worktree 形态走完整链（BIND→HELLO→PRECHECK），同目录串行形态可用 contracts.md 的四步简化链（BIND+→READY+）。BIND/BIND+ 正文不要求协调者自报地址（信封 from 是唯一权威，冷启动拼装必错）；如填写，只能取 audit.jsonl 自送记录实测值。执行者回执与协调者核验都以信封 from 为唯一权威：逐字复制、禁拼装。候选信息仅用于发现，不作为授权证明。
 4. 执行者核对 BIND 与 bootstrap/状态表里的本次身份及批准范围一致，以真实消息 `from` 为协调者地址原样回复 HELLO，设置 `re` 为 BIND 的消息 ID。HELLO 回显绑定的协调者地址、双方 session ID、attempt 和实际工作树/模型信息。
 5. 主协调核对 HELLO 与启动记录、会话文件头、进程归属，登记双方真实地址，发送 PRECHECK；核验含把 HELLO/READY+ 回显的协调者地址与原信封 from 比对，不一致立即纠正并要求重发（地址错误不修复则后续全部回执不可达）。READY → START → STARTED 后才能业务实施。attempt 是关联标识，不是密码或身份认证替代品；冲突就阻塞，不按“先到消息”抢归属。
 
@@ -103,6 +103,7 @@ attempt 证据至少保留：`launch-at`（启动时间）、`terminal.log`、�
 | 观测 | 动作 |
 |---|---|
 | 无 wrapper.pid，终端命令报错 | blocked: terminal，检查本 attempt 的 terminal.log |
+| 同路径 ≥2 个 LISTEN（`ss -xlp \| grep broker.sock`） | broker 脑裂：remote-pi `leader_election.js` 500ms 探测超时会 unlink 活 leader（源码 ~/.pi/agent/npm/node_modules/remote-pi/dist/；audit.jsonl 只记消息收发，勿当注册表；诊断先 diff 成功/失败 peer 的 remote-pi 事件）。恢复：受影响会话 `/remote-pi stop` + `/remote-pi`（单发在已入网时空转）；重负载（全量测试/db-doc）窗口缓 spawn |
 | error 或 exit-code 出现 | blocked: startup/exit，报告错误与实际退出码；0 也不代表交付 |
 | 60 秒无合格 ready | blocked: startup-timeout，核实 PID/启动时间/cwd/会话文件及终端提示，可能是信任弹窗、模型或 mesh 不可用；不自动重开 |
 | ready 合格但 peer 不存在/歧义 | blocked: mesh，保留进程与证据，不向无关会话发消息 |

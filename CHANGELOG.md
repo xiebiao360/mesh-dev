@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Fixed（2026-11-18 考勤专项两起事故）
+
+- **BIND 正文地址改为可缺省**：信封 from 是唯一权威。冷启动无 audit 自送记录时按 config 推导必错（斜杠等非法 agent_name 被 broker 弃用回退 cwd 叶名，实例：`meining/liangx` 实际注册为 `@liangx`）。保留 af22830 的回执核验，正文有值时仍与信封比对。
+- **spawn.md §4 新增 broker 脑裂行**：remote-pi `leader_election.js` 500ms 探测超时会 unlink 活 leader，同路径 ≥2 LISTEN 即确诊（`ss -xlp | grep broker.sock`）；恢复=受影响会话 `/remote-pi stop` + `/remote-pi`（单发空转）；重负载窗口缓 spawn；audit.jsonl 只记消息收发勿当注册表。
+
 ### Changed
 - SIGINT 干预阶梯标注按 2026-11-18 演练实测更新：中止工具调用已证实，会话存活未定论（预备 rejoin）。
 
