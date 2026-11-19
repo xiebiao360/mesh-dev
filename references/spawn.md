@@ -111,6 +111,7 @@ attempt 证据至少保留：`launch-at`（启动时间）、`terminal.log`、�
 | BIND 已送达但未回 HELLO | binding-pending，不当作成功；记录下一次状态检查期限，默认 60 秒 |
 | 握手或模型/身份不符 | blocked: identity/model，禁止 START，不自动改批准配置 |
 | PID 存在但 cwd/启动时间不符 | 身份未知，不能凭 PID kill 或认为旧进程仍在 |
+| 宿主机/WSL 重启后全部 peer 消失（本机 pi 进程全灭） | **批量复活**：所有同事会话记录在 session-dir 完好——逐个以**同 session-id + 同 session-dir** respawn（同目录配方，wake prompt 代替 bootstrap），会话恢复完整上下文；wake prompt 不嵌协调者地址（以消息信封 from 为准）。主协调自身也可能被重启恢复——`list_peers` 后逐个 BIND+ 重绑（地址可能已变，以当前信封为准）。
 
 握手检查期限到达时，在协调者下一次有执行机会（处理当前工作或用户 status）单次检查并转 blocked/报告；技能没有常驻定时器，不能声称到点自动唤醒。可继续处理其他独立工作，不轮询消息。用户需要修改批准的模型/并发时重新确认；若只是解除信任或模式阻塞，先核查原进程再在原会话继续。
 
