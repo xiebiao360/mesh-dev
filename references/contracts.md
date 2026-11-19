@@ -108,7 +108,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 ```text
 [BIND <专项>/<票号> scope=<rN> attempt=<本次ID>]
 协调者身份：<状态表登记的cwd/Pi session ID>
-协调者 mesh 地址：<可缺省——以本条信封 from 为准；有 audit.jsonl 实测值则填，冷启动无记录就留空，勿按路径/config 拼装（斜杠等非法 agent_name 会被 broker 弃用回退 cwd 叶名）>
+协调者 mesh 地址：<不嵌——以本条信封 from 为唯一权威，任何模板/文件/wake prompt 均不嵌地址字符串（防重启/换宿主后过期）>
 执行者身份：<worktree/session ID>
 状态表：<绝对路径>；授权：<确认单指针>
 核对与你的bootstrap/状态表一致后，向本条真实from原样回复HELLO并关联re；尚不实施业务。
@@ -133,7 +133,7 @@ spawn 生成的 worktree 同事是一票一会话，不额外做 AVAILABILITY �
 ```text
 [BIND+ <专项>/<票号> scope=<rN> attempt=<ID>]
 协调者身份：<cwd/Pi session ID>
-协调者 mesh 地址（可缺省，以本条信封 from 为准，勿拼装）：<有实测值则填>
+协调者 mesh 地址：<不嵌——以本条信封 from 为唯一权威，任何模板均不嵌地址字符串>
 执行者身份：<目录/session ID>
 状态表/授权指针：<路径>
 基线：<完整SHA/分支>；任务：<票标题+路径>
@@ -308,7 +308,7 @@ WIP与断点：<归属、已完成/未完成、最后验证报告>
 
 ```text
 你是 mesh 同事 <专项>-<票号>，session ID <已登记ID>，专职负责 <票据绝对路径>；状态表 <mesh.md 绝对路径>，范围版本 <rN>。
-本次attempt：<唯一ID>；诊断目录：<绝对路径>；主协调身份：<cwd/Pi session ID，mesh地址可暂缺>。
+本次attempt：<唯一ID>；诊断目录：<绝对路径>；主协调身份：<cwd/Pi session ID>（**不嵌 mesh 地址字符串**——以收到的第一条 BIND/BIND+ 信封 from 为准；重启/换宿主后地址必变，嵌在任何文件里必过期）。
 批准模型：<provider/model/thinking>；本票资源：<分配表指针>。
 先读取 <本skill绝对路径>/references/contracts.md 的ready与绑定约定和agent-network技能，核对运行时cwd/session/基线/模型后，仅在本attempt写ready.json；mesh工具不可用或身份/模型不符写blocked，不自行改配置或换模型。你是执行者，不再 spawn 同事。
 然后读取 <本skill绝对路径>/SKILL.md、项目指引、票据与规格附件，及**票据「推荐技能」节所列技能**（逐个先读其 SKILL.md；仓库级技能在工作树内按相对路径、用户级技能按绝对路径；未列则无），等主协调发BIND。核对BIND的attempt、范围和双方session身份后，从该消息真实from逐字复制主协调地址（正文留空即以此登记；仅当正文有值且与信封不一致→blocked），原样回复HELLO（带re）；不主动挑选其他peer或拼地址、不凭记忆书写。
