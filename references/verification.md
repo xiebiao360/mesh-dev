@@ -23,6 +23,8 @@ python3 "$skill_dir/scripts/test-terminal-session.py"
 
 ### 协调决策对照（静态走查，不启动同事）
 
+另见[同模型 main / PR 桌面对照](verification-progress-triage.md)：含主动派工正例、执行者边界和实际回答差异；不替代下节真实协作验收。
+
 | 输入（原票要求批准后更新业务单） | 主协调下一步 |
 |---|---|
 | 已批准，业务单仍 pending | 原验收项未满足，在原授权内派修或核实。 |
