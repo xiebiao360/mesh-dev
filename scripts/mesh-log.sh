@@ -14,11 +14,15 @@ file=$1; cmd=$2; shift 2
 [[ -f "$file" ]] || { echo "mesh.md 不存在: $file" >&2; sed -n '2,9p' "$0" >&2; exit 66; }
 match_row() { # <票号前缀> -> 行号（0=未命中）
   awk -v key="$1" '
-    /^\|/ && $0 ~ ("^\\| ?" key "(/| |\\|)") {print NR; exit}
+    /^\|/ && $0 ~ ("^\\| ?" key "(/| |\\|)") {print NR; found=1; exit}
+    END {if (!found) print 0}
   ' "$file"
 }
 table_end() { # <起始行号> -> 该表最后一行行号
-  awk -v s="$1" 'NR>s && !/^\|/ {print NR-1; exit} END{if(NR>=s) print NR}' "$file"
+  awk -v s="$1" '
+    NR>s && !/^\|/ {print NR-1; found=1; exit}
+    END {if (!found && NR>=s) print NR}
+  ' "$file"
 }
 case "$cmd" in
   add|append)

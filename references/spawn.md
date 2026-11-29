@@ -74,7 +74,7 @@ setsid -f alacritty --working-directory "$repo" \
   ' >"$attempt_dir/terminal.log" 2>&1
 ```
 
-attempt 证据至少保留：`launch-at`（启动时间）、`terminal.log`、同事写的 `ready.json`；无启动器锁，靠串行纪律（同一 session-dir 同时只开一个 attempt）。同目录形态的串行铁律见 SKILL.md §2：一票开工期间无人并发动仓库，分支切换由主协调仲裁。
+attempt 证据至少保留：`launch-at`（启动时间）、`terminal.log`、同事写的 `ready.json`；无启动器锁，靠串行纪律（同一 session-dir 同时只开一个 attempt）。同目录形态读写纪律见 SKILL.md §2：读可并发、写串行（一次只一个会话写仓库），分支切换由主协调仲裁。
 
 ## 凭证传递规范（已获批的测试环境凭证，如 E2E 账号）
 
