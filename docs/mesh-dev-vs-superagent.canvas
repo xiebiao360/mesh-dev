@@ -1,0 +1,428 @@
+{
+  "nodes": [
+    {
+      "id": "1ace85711f23b9f1",
+      "type": "group",
+      "x": 992,
+      "y": 108,
+      "width": 784,
+      "height": 1590,
+      "label": "DSH SuperAgent",
+      "color": "#5C3A78"
+    },
+    {
+      "id": "7747b4dd08d3c3b8",
+      "type": "group",
+      "x": 220,
+      "y": 108,
+      "width": 784,
+      "height": 1590,
+      "label": "mesh-dev",
+      "color": "#235878"
+    },
+    {
+      "id": "6e4605d09dac4fc5",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 1764,
+      "height": 90,
+      "text": "# mesh-dev 与 DSH SuperAgent 对比\n\n同一目标：用异步多代理换人的注意力。差别在于判断权放在哪里——mesh-dev 由主协调会话拆票派工、人裁决业务取舍；SuperAgent 把判断形式化成策略，由常驻服务自动接单。"
+    },
+    {
+      "id": "b11b1ce8278676c4",
+      "type": "text",
+      "x": 0,
+      "y": 120,
+      "width": 220,
+      "height": 50,
+      "color": "4",
+      "text": "##### **维度**"
+    },
+    {
+      "id": "2a06e39654ae6763",
+      "type": "text",
+      "x": 232,
+      "y": 120,
+      "width": 760,
+      "height": 50,
+      "color": "5",
+      "text": "##### **mesh-dev（本地技能）**"
+    },
+    {
+      "id": "c238d67f4015adef",
+      "type": "text",
+      "x": 1004,
+      "y": 120,
+      "width": 760,
+      "height": 50,
+      "color": "6",
+      "text": "##### **DSH SuperAgent（研究原型）**"
+    },
+    {
+      "id": "aba8edcf2a686559",
+      "type": "text",
+      "x": 0,
+      "y": 182,
+      "width": 220,
+      "height": 120,
+      "color": "4",
+      "text": "**工作方式**"
+    },
+    {
+      "id": "0c18582da2c873a9",
+      "type": "text",
+      "x": 232,
+      "y": 182,
+      "width": 760,
+      "height": 120,
+      "text": "主协调会话拆票 → 按票 spawn 专属 worktree / 同目录会话 → 六步握手后异步执行 → 带证据交付 → 主协调台账对账并单点集成\n\n**主协调是 Router**，人只裁决业务取舍与新增授权"
+    },
+    {
+      "id": "095871c4abfc4d5b",
+      "type": "text",
+      "x": 1004,
+      "y": 182,
+      "width": 760,
+      "height": 120,
+      "text": "常驻服务监听 GitHub / 飞书 → Gate（确定性代码）+ Assessment（LLM）判定 → 带 Mandate 的 Ticket → 独立 Worker Session 执行 → 回写原对话\n\n**策略是 Router**，人只出现在需要决策的节点"
+    },
+    {
+      "id": "66af2c50c119a006",
+      "type": "text",
+      "x": 0,
+      "y": 314,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**代码托管**"
+    },
+    {
+      "id": "f4ff1641d9d909d0",
+      "type": "text",
+      "x": 232,
+      "y": 314,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 任意 VCS\nGitea / 自建 git 原生可用"
+    },
+    {
+      "id": "db0eb41d2cb6388a",
+      "type": "text",
+      "x": 1004,
+      "y": 314,
+      "width": 760,
+      "height": 100,
+      "text": "❌ 只支持 github.com\nGHES 与 Gitea 均不可用"
+    },
+    {
+      "id": "0ae9fb2089155acf",
+      "type": "text",
+      "x": 0,
+      "y": 426,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**模型**"
+    },
+    {
+      "id": "b660c0c4e6825f30",
+      "type": "text",
+      "x": 232,
+      "y": 426,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 任意 provider\n按票指定模型与推理档"
+    },
+    {
+      "id": "88c98fdcef5ab96a",
+      "type": "text",
+      "x": 1004,
+      "y": 426,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ 绑定 DeepSeek 官方路由\n其他模型走兼容层"
+    },
+    {
+      "id": "3d11d0d481782a82",
+      "type": "text",
+      "x": 0,
+      "y": 538,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**运行形态**"
+    },
+    {
+      "id": "1b2138ef1483c6d7",
+      "type": "text",
+      "x": 232,
+      "y": 538,
+      "width": 760,
+      "height": 100,
+      "text": "按需起停\n无常驻进程，无后台 token 开销"
+    },
+    {
+      "id": "f336add68ba8f170",
+      "type": "text",
+      "x": 1004,
+      "y": 538,
+      "width": 760,
+      "height": 100,
+      "text": "tmux 常驻服务 + 每小时巡检\nRouter / 巡检持续消耗 token"
+    },
+    {
+      "id": "6884af6d1a848617",
+      "type": "text",
+      "x": 0,
+      "y": 650,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**跨机器**"
+    },
+    {
+      "id": "5ab765abc119cd71",
+      "type": "text",
+      "x": 232,
+      "y": 650,
+      "width": 760,
+      "height": 100,
+      "text": "✅ remote-pi relay\n支持多 PC peer"
+    },
+    {
+      "id": "2931c1655d2663b4",
+      "type": "text",
+      "x": 1004,
+      "y": 650,
+      "width": 760,
+      "height": 100,
+      "text": "❌ 单机单实例\n云端 + endpoint daemon 仍是未实现方向"
+    },
+    {
+      "id": "66c5ee92d6486fec",
+      "type": "text",
+      "x": 0,
+      "y": 762,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**自醒与活性**"
+    },
+    {
+      "id": "6563a00797a55426",
+      "type": "text",
+      "x": 232,
+      "y": 762,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 主协调可拉起\n同事回合结束即歇机，但主协调分诊简报、发继续指令即可唤醒，实际使用几乎无感"
+    },
+    {
+      "id": "67344c848436ce13",
+      "type": "text",
+      "x": 1004,
+      "y": 762,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 自愈常驻\n先存后做、重启恢复注记、Watchdog 思想"
+    },
+    {
+      "id": "c4198949605f3fde",
+      "type": "text",
+      "x": 0,
+      "y": 874,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**执行模型**"
+    },
+    {
+      "id": "c209f693b39bceed",
+      "type": "text",
+      "x": 232,
+      "y": 874,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ 阻塞式\n长命令阻塞回合，全双工靠阶段边界手动分时"
+    },
+    {
+      "id": "1284a20e43a44cfb",
+      "type": "text",
+      "x": 1004,
+      "y": 874,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 全双工\nshell 5 秒转后台，长命令期间仍能收新消息"
+    },
+    {
+      "id": "e96c588f9e835bc0",
+      "type": "text",
+      "x": 0,
+      "y": 986,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**授权**"
+    },
+    {
+      "id": "6e06b12d8c1b9523",
+      "type": "text",
+      "x": 232,
+      "y": 986,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ 授权靠纪律\n确认单与铁律是人读的文本，无机器可验证的放权梯度"
+    },
+    {
+      "id": "e0eb3c048315f8f7",
+      "type": "text",
+      "x": 1004,
+      "y": 986,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 授权形式化\nPolicy 版本 + 不可变 Mandate + 准入表，observe→auto 渐进放权，可审计"
+    },
+    {
+      "id": "18aef12c337539ee",
+      "type": "text",
+      "x": 0,
+      "y": 1098,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**业务规则生效**"
+    },
+    {
+      "id": "5dd188cd71f34082",
+      "type": "text",
+      "x": 232,
+      "y": 1098,
+      "width": 760,
+      "height": 100,
+      "text": "✅ AGENTS.md 铁律、hush 凭证、shared-skills\n在每个同事会话自动加载"
+    },
+    {
+      "id": "283ccc108dada6bb",
+      "type": "text",
+      "x": 1004,
+      "y": 1098,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ 需迁移\n团队规则要重写进它的 Prompt / Policy 体系"
+    },
+    {
+      "id": "e4e31d8da9a57331",
+      "type": "text",
+      "x": 0,
+      "y": 1210,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**人工介入**"
+    },
+    {
+      "id": "508140959f6ef629",
+      "type": "text",
+      "x": 232,
+      "y": 1210,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 同事是交互式终端\n可 steer / Fog / 直接接手"
+    },
+    {
+      "id": "8e6dc644c9dc4c83",
+      "type": "text",
+      "x": 1004,
+      "y": 1210,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ 介入面窄\nWorker 是事件驱动会话，主形态靠面板而非交互终端"
+    },
+    {
+      "id": "85cd4dab7ed41692",
+      "type": "text",
+      "x": 0,
+      "y": 1322,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**上下文**"
+    },
+    {
+      "id": "9185e68bf55b2c00",
+      "type": "text",
+      "x": 232,
+      "y": 1322,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 一票一会话，rejoin 有断点核对\n主协调用 handoff 交接到新会话，不随票数膨胀"
+    },
+    {
+      "id": "8227bc3913028bf7",
+      "type": "text",
+      "x": 1004,
+      "y": 1322,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 常驻 Router\n持有跨渠道全局记忆"
+    },
+    {
+      "id": "ee1ff382045c97a0",
+      "type": "text",
+      "x": 0,
+      "y": 1434,
+      "width": 220,
+      "height": 100,
+      "color": "4",
+      "text": "**安全边界**"
+    },
+    {
+      "id": "80563b788a03227e",
+      "type": "text",
+      "x": 232,
+      "y": 1434,
+      "width": 760,
+      "height": 100,
+      "text": "✅ 会话按需取用 hush 凭证，暴露面小"
+    },
+    {
+      "id": "4c5bfe408fe4e17e",
+      "type": "text",
+      "x": 1004,
+      "y": 1434,
+      "width": 760,
+      "height": 100,
+      "text": "⚠️ Worker 以 operator 用户全权限运行\n隔离需专用 OS 账号 + 专用 GitHub 账号"
+    },
+    {
+      "id": "18ef8ec4f318aa31",
+      "type": "text",
+      "x": 0,
+      "y": 1546,
+      "width": 220,
+      "height": 140,
+      "color": "4",
+      "text": "**适用场景**"
+    },
+    {
+      "id": "e8e728a0a44eb8dc",
+      "type": "text",
+      "x": 232,
+      "y": 1546,
+      "width": 760,
+      "height": 140,
+      "text": "Gitea 等非 GitHub 托管的业务仓库\n强合规约束必须在每个同事会话生效\n任务边界明确、需人逐票把关\n串行链也想一票一会话"
+    },
+    {
+      "id": "de4bb701c3e6eb97",
+      "type": "text",
+      "x": 1004,
+      "y": 1546,
+      "width": 760,
+      "height": 140,
+      "text": "托管在 github.com 的开源或内部仓库\n希望「@一下就有人接单」的常驻形态\n可接受专用账号的隔离成本"
+    }
+  ],
+  "edges": []
+}

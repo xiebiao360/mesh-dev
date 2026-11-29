@@ -12,6 +12,14 @@
 
 [查看高清原图](docs/mesh-dev-overview.png) · [下载可编辑的 Obsidian Canvas](docs/mesh-dev-overview.canvas?raw=1)
 
+## 与 DSH SuperAgent 的对比
+
+![mesh-dev 与 DSH SuperAgent 对比：两者在工作方式、优势、不足与适用场景上的并排对照。](docs/mesh-dev-vs-superagent.png)
+
+两者是同一问题的两种解法——用异步多代理换人的注意力，差别在于判断权放在哪里：mesh-dev 由主协调会话拆票派工、人裁决业务取舍，任意 VCS 与模型可用；SuperAgent 把判断形式化成策略，由常驻服务监听 GitHub/飞书自动接单。按仓库托管平台与合规约束选型即可。
+
+[查看高清原图](docs/mesh-dev-vs-superagent.png) · [下载可编辑的 Obsidian Canvas](docs/mesh-dev-vs-superagent.canvas?raw=1)
+
 ## 定位
 
 - **拆票派工**：用户已允许本地实施、且任务可拆为 ≥2 张边界明确、可独立验收、当前可并行的票时，自动建议 worktree 并行派工；纯串行链或上下文卫生需要时，免确认单使用同目录串行会话（一票一会话）。
