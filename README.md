@@ -4,6 +4,14 @@
 
 > 本技能以**主协调者（coordinator）**视角工作；被 spawn 的同事一律是按票生成的专属交互式终端会话，不是后台守护进程、workflow 或子代理池。
 
+## 一图看懂 mesh-dev
+
+![mesh-dev 协作原理泳道图：用户定义目标与授权；主协调拆票、协调并验收；专属执行会话在各自边界内工作，带证据交付。](docs/mesh-dev-overview.png)
+
+横向看一个任务怎样从目标走到验收，纵向看责任怎样在三种角色之间传递。票 A、票 B 示例的是**按票分工**，不是固定岗位：适合并行才并行，不值得拆的任务留在当前会话。
+
+[查看高清原图](docs/mesh-dev-overview.png) · [下载可编辑的 Obsidian Canvas](docs/mesh-dev-overview.canvas?raw=1)
+
 ## 定位
 
 - **拆票派工**：用户已允许本地实施、且任务可拆为 ≥2 张边界明确、可独立验收、当前可并行的票时，自动建议 worktree 并行派工；纯串行链或上下文卫生需要时，免确认单使用同目录串行会话（一票一会话）。
@@ -34,7 +42,7 @@ mesh-dev/
 | | worktree 会话（并行） | 同目录会话（串行） |
 |---|---|---|
 | 隔离 | git linked worktree，互不干扰 | 共享主仓分支与构建产物 |
-| 并发 | 确认单批准（建议 2） | 恒为 1 |
+| 并发 | 确认单批准（建议 2） | 读可并发，同一时刻只有一个写入者 |
 | 确认单 | 需要（任务/模型/并发） | 免（模型默认随主协调） |
 | 握手 | 完整六步链 | 四步简化链（BIND+→READY+→START→STARTED） |
 | mesh 身份 | worktree 内 `.pi/remote-pi/config.json` | `REMOTE_PI_DIRECT_CONFIG` 环境变量注入 |

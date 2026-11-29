@@ -1,0 +1,368 @@
+{
+  "nodes": [
+    {
+      "id": "04f8996da763b7a9",
+      "type": "group",
+      "x": 18,
+      "y": 187,
+      "width": 1434,
+      "height": 150,
+      "label": "用户  /  目标与授权",
+      "color": "#905717"
+    },
+    {
+      "id": "e23f0a6462d0bd06",
+      "type": "group",
+      "x": 18,
+      "y": 375,
+      "width": 1434,
+      "height": 178,
+      "label": "主协调  /  判断与集成",
+      "color": "#235878"
+    },
+    {
+      "id": "87eba76e7f316453",
+      "type": "group",
+      "x": 18,
+      "y": 590,
+      "width": 1434,
+      "height": 290,
+      "label": "执行会话  /  每票一位负责人",
+      "color": "#27695C"
+    },
+    {
+      "id": "aaf2320646108059",
+      "type": "text",
+      "x": 28,
+      "y": -38,
+      "width": 1410,
+      "height": 115,
+      "text": "# mesh-dev 的协作原理\n一个主协调把已授权的目标拆成票；执行可以分开，验收与集成不能失去负责人。"
+    },
+    {
+      "id": "56462cbd6b1bd25c",
+      "type": "text",
+      "x": 185,
+      "y": 109,
+      "width": 275,
+      "height": 65,
+      "text": "**01　定义目标**"
+    },
+    {
+      "id": "ef24c98b6f6843d9",
+      "type": "text",
+      "x": 505,
+      "y": 109,
+      "width": 275,
+      "height": 65,
+      "text": "**02　组织执行**"
+    },
+    {
+      "id": "5e585fd3fab5cb85",
+      "type": "text",
+      "x": 825,
+      "y": 109,
+      "width": 275,
+      "height": 65,
+      "text": "**03　独立工作**"
+    },
+    {
+      "id": "1d1444f304d444a2",
+      "type": "text",
+      "x": 1145,
+      "y": 109,
+      "width": 275,
+      "height": 65,
+      "text": "**04　汇总证据**"
+    },
+    {
+      "id": "0304523efff53f24",
+      "type": "text",
+      "x": 185,
+      "y": 205,
+      "width": 275,
+      "height": 114,
+      "text": "### 提出目标\n\n说清结果、约束，  \n以及什么算通过。",
+      "color": "#905717"
+    },
+    {
+      "id": "bdf49c3c3882102f",
+      "type": "text",
+      "x": 505,
+      "y": 205,
+      "width": 275,
+      "height": 114,
+      "text": "### 确认派工边界\n\n并行方案确认模型与资源；  \n已明确授权，不重复问。",
+      "color": "#905717"
+    },
+    {
+      "id": "86ae35d58a6aa3b5",
+      "type": "text",
+      "x": 825,
+      "y": 205,
+      "width": 275,
+      "height": 114,
+      "text": "### 只裁定业务取舍\n\n范围或权限要变时，  \n看选项、影响与建议。",
+      "color": "#905717"
+    },
+    {
+      "id": "f6a214f7a5fcda0c",
+      "type": "text",
+      "x": 1145,
+      "y": 205,
+      "width": 275,
+      "height": 114,
+      "text": "### 收到验收结论\n\n哪些已证实、哪些未验证，  \n下一步由谁负责。",
+      "color": "#905717"
+    },
+    {
+      "id": "5f161c9149882e0e",
+      "type": "text",
+      "x": 185,
+      "y": 396,
+      "width": 275,
+      "height": 136,
+      "text": "### 判断是否值得拆\n\n简单任务自己做。  \n可独立验收的工作，  \n才成为一张票。",
+      "color": "#235878"
+    },
+    {
+      "id": "b6ad82a52d2b0376",
+      "type": "text",
+      "x": 505,
+      "y": 396,
+      "width": 275,
+      "height": 136,
+      "text": "### 给每张票定边界\n\n指定负责人、基线和资源；  \n记录允许动作与验收标准，  \n组织专属会话。",
+      "color": "#235878"
+    },
+    {
+      "id": "57fce44d7c6df51a",
+      "type": "text",
+      "x": 825,
+      "y": 396,
+      "width": 275,
+      "height": 136,
+      "text": "### 协调依赖与分歧\n\n能靠证据解决的自己判断。  \n有余项就安排下一步；  \n要改变范围才上报。",
+      "color": "#235878"
+    },
+    {
+      "id": "c125d0397b605657",
+      "type": "text",
+      "x": 1145,
+      "y": 396,
+      "width": 275,
+      "height": 136,
+      "text": "### 核验并统一集成\n\n对照原目标核查交付。  \n不足则退回具体断点；  \n通过后按授权集成。",
+      "color": "#235878"
+    },
+    {
+      "id": "cced28c6dc3f99c2",
+      "type": "text",
+      "x": 505,
+      "y": 674,
+      "width": 275,
+      "height": 124,
+      "text": "### 核对身份再开工\n\nREADY 只表示就绪。  \n收到 START 并回复  \nSTARTED，才实际开工。",
+      "color": "#27695C"
+    },
+    {
+      "id": "108b0e41d8ab1ec7",
+      "type": "text",
+      "x": 825,
+      "y": 608,
+      "width": 275,
+      "height": 108,
+      "text": "### 票 A · 独立实施\n\n在自己的资源边界内，  \n完成可验收的工作。",
+      "color": "#27695C"
+    },
+    {
+      "id": "9ced74c1347b4233",
+      "type": "text",
+      "x": 825,
+      "y": 756,
+      "width": 275,
+      "height": 108,
+      "text": "### 票 B · 独立实施\n\n前置未满足就等待；  \n不借用同事，不递归派工。",
+      "color": "#27695C"
+    },
+    {
+      "id": "b4af39d5b65a1484",
+      "type": "text",
+      "x": 1145,
+      "y": 674,
+      "width": 275,
+      "height": 124,
+      "text": "### 交付可查的证据\n\n代码票给提交与测试；  \n报告票给结论与出处；  \n两者都标出未验项。",
+      "color": "#27695C"
+    },
+    {
+      "id": "f53301e7da9afaa1",
+      "type": "text",
+      "x": 28,
+      "y": 906,
+      "width": 450,
+      "height": 135,
+      "text": "### 工作位置 ≠ 运行资源隔离\n\n并行票用独立 worktree；同目录读可并发、写须串行。  \n数据库、端口、构建输出仍需逐票分配。"
+    },
+    {
+      "id": "c6ef777ab805e230",
+      "type": "text",
+      "x": 505,
+      "y": 906,
+      "width": 450,
+      "height": 135,
+      "text": "### 会话记忆 ≠ 项目状态\n\n规格定义目标；mesh.md 记录谁在做什么。  \n暂停或重连先核身份、基线、断点，再决定是否继续。"
+    },
+    {
+      "id": "1f2e56016340f13e",
+      "type": "text",
+      "x": 982,
+      "y": 906,
+      "width": 450,
+      "height": 135,
+      "text": "### 提交 ≠ 集成 ≠ 验收\n\n执行、代码、集成、验收分别记账。  \n交付不自动授权发布、访问生产或清理工作树。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cd036ec6290f8d91",
+      "fromNode": "0304523efff53f24",
+      "fromSide": "bottom",
+      "toNode": "5f161c9149882e0e",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#905717"
+    },
+    {
+      "id": "2e60fd6637a1574e",
+      "fromNode": "5f161c9149882e0e",
+      "fromSide": "right",
+      "toNode": "b6ad82a52d2b0376",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#235878"
+    },
+    {
+      "id": "97badb782036e95a",
+      "fromNode": "b6ad82a52d2b0376",
+      "fromSide": "top",
+      "toNode": "bdf49c3c3882102f",
+      "toSide": "bottom",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "color": "#905717"
+    },
+    {
+      "id": "5035e93fb87f6a78",
+      "fromNode": "b6ad82a52d2b0376",
+      "fromSide": "right",
+      "toNode": "57fce44d7c6df51a",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#235878"
+    },
+    {
+      "id": "36710c992dbd13c0",
+      "fromNode": "57fce44d7c6df51a",
+      "fromSide": "top",
+      "toNode": "86ae35d58a6aa3b5",
+      "toSide": "bottom",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "color": "#905717"
+    },
+    {
+      "id": "20c738a5ead74b18",
+      "fromNode": "57fce44d7c6df51a",
+      "fromSide": "right",
+      "toNode": "c125d0397b605657",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#235878"
+    },
+    {
+      "id": "94f3f821455f3d28",
+      "fromNode": "b6ad82a52d2b0376",
+      "fromSide": "bottom",
+      "toNode": "cced28c6dc3f99c2",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#235878"
+    },
+    {
+      "id": "caa02853b3168252",
+      "fromNode": "cced28c6dc3f99c2",
+      "fromSide": "right",
+      "toNode": "108b0e41d8ab1ec7",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "c074908abd333764",
+      "fromNode": "cced28c6dc3f99c2",
+      "fromSide": "right",
+      "toNode": "9ced74c1347b4233",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "cbd417cefe37f765",
+      "fromNode": "108b0e41d8ab1ec7",
+      "fromSide": "top",
+      "toNode": "57fce44d7c6df51a",
+      "toSide": "bottom",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "4c1d2ee7bb7a005e",
+      "fromNode": "108b0e41d8ab1ec7",
+      "fromSide": "right",
+      "toNode": "b4af39d5b65a1484",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "1ba49bd8af9eb184",
+      "fromNode": "9ced74c1347b4233",
+      "fromSide": "right",
+      "toNode": "b4af39d5b65a1484",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "217e098beae154a7",
+      "fromNode": "b4af39d5b65a1484",
+      "fromSide": "top",
+      "toNode": "c125d0397b605657",
+      "toSide": "bottom",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#27695C"
+    },
+    {
+      "id": "df79188a248f6548",
+      "fromNode": "c125d0397b605657",
+      "fromSide": "top",
+      "toNode": "f6a214f7a5fcda0c",
+      "toSide": "bottom",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#235878"
+    }
+  ]
+}
